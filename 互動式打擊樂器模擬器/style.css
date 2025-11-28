@@ -1,0 +1,64 @@
+body {
+    /* 設定背景色、字體，並讓內容居中 */
+    background-color: #2c3e50; /* 深藍灰色背景 */
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px;
+}
+
+h1 {
+    margin-bottom: 40px;
+    color: #ecf0f1;
+}
+
+.drum-kit {
+    /* 使用 Flexbox 排列鼓件 */
+    display: flex;
+    gap: 20px; /* 元素間距 */
+}
+
+.drum-pad {
+    /* 鼓件的基本樣式 */
+    width: 150px;
+    height: 150px;
+    background-color: #34495e; /* 稍淺的深色 */
+    border: 5px solid #bdc3c7; /* 邊框 */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* 顯示可點擊的手勢 */
+    transition: all 0.07s; /* 讓點擊效果更平滑 */
+}
+
+.drum-pad:hover {
+    /* 滑鼠懸停效果 */
+    border-color: #e67e22; /* 邊框顏色改變 */
+    box-shadow: 0 0 10px rgba(230, 126, 34, 0.5);
+}
+
+/* 點擊時的「啟動」效果，將在 JavaScript 中加入這個 Class */
+.playing {
+    transform: scale(1.1); /* 放大 */
+    border-color: #e74c3c; /* 邊框變紅 */
+    box-shadow: 0 0 20px #e74c3c;
+    background-color: #465d74;
+}
+
+.key-label {
+    /* 按鍵標籤的樣式 */
+    font-size: 30px;
+    font-weight: bold;
+    color: #f39c12; /* 橘色 */
+}
+
+p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+}

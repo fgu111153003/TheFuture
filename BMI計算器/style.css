@@ -1,0 +1,272 @@
+/* 設置全域字體和背景 */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* 容器樣式 */
+.button-container {
+    display: flex; /* 啟用 Flexbox */
+    justify-content: space-between; /* 讓兩個按鈕分散在兩端 */
+    gap: 10px; /* 設置按鈕間的間隔 */
+    margin-top: 20px; /* 增加與上方輸入欄位的間隔 */
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* 輸入群組 */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* 確保 padding 不會增加寬度 */
+    font-size: 16px;
+}
+
+/* 按鈕樣式 */
+button {
+    /* 將 width 從固定的 48% 更改為 flex-grow: 1，讓它們平均佔滿空間 */
+    flex-grow: 1; 
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    /* 移除舊的 margin-right 設定，交由 gap 處理 */
+    margin-right: 0 !important; 
+}
+
+/* 計算按鈕 (主色調) */
+#calculate-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#calculate-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 重置按鈕 (次要色調) */
+#reset-btn {
+    background-color: #6c757d;
+    color: white;
+    margin-right: 0; /* 移除重置按鈕的右邊間隔 */
+}
+
+#reset-btn:hover {
+    background-color: #5a6268;
+}
+
+
+/* 結果顯示區域 */
+.result-area {
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#bmi-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+#status {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* 根據不同狀態顯示顏色 (會在 JavaScript 中添加 class) */
+.underweight { color: #ffc107; } /* 黃色 */
+.normal { color: #28a745; }      /* 綠色 */
+.overweight { color: #fd7e14; }  /* 橘色 */
+.obese { color: #dc3545; }       /* 紅色 */
+
+
+/* style.css (新增 BMI 範圍表樣式) */
+
+.bmi-table-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.bmi-table-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* 合併邊框 */
+    margin-bottom: 10px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+/* 表格標題樣式 */
+thead th {
+    background-color: #f0f8ff; /* 淺藍色背景 */
+    color: #333;
+    font-weight: bold;
+    border-top: 2px solid #007bff;
+    border-bottom: 2px solid #007bff;
+}
+
+/* 為了讓表格行更容易區分，可以使用隔行換色 */
+/* tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+} */
+
+
+/* 根據分類為表格行添加顏色標記 */
+/* 這裡的顏色與結果區的顏色類別 (underweight, normal, etc.) 保持一致 */
+.table-underweight td:first-child { 
+    font-weight: bold;
+    color: #ffc107; /* 黃色 */
+}
+
+.table-normal td:first-child { 
+    font-weight: bold;
+    color: #28a745; /* 綠色 */
+}
+
+.table-overweight td:first-child { 
+    font-weight: bold;
+    color: #fd7e14; /* 橘色 */
+}
+
+.table-obese td:first-child { 
+    font-weight: bold;
+    color: #dc3545; /* 紅色 */
+}
+
+/* 資料來源註釋 */
+.source-note {
+    font-size: 12px;
+    text-align: right;
+    color: #888;
+}
+
+/* style.css (新增歷史記錄樣式) */
+
+.history-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.history-container h2 {
+    color: #333;
+    font-size: 20px;
+    margin: 0;
+}
+
+#clear-history-btn {
+    width: auto; /* 讓按鈕寬度根據內容調整 */
+    padding: 8px 15px;
+    font-size: 14px;
+    background-color: #f8d7da; /* 淺紅色背景 */
+    color: #721c24; /* 深紅色文字 */
+}
+
+#clear-history-btn:hover {
+    background-color: #f5c6cb;
+}
+
+/* 列表樣式 */
+#history-list {
+    list-style: none;
+    padding: 0;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-size: 12px;
+    color: #888;
+    flex-basis: 30%; /* 佔用約 30% 寬度 */
+}
+
+.history-details {
+    flex-basis: 40%;
+    font-size: 14px;
+    color: #555;
+}
+
+.history-bmi-status {
+    flex-basis: 25%;
+    font-weight: bold;
+    text-align: right;
+    font-size: 15px;
+}
+
+.history-item .delete-btn {
+    width: 5%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    margin-left: 10px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.history-item .delete-btn:hover {
+    opacity: 1;
+}
+
+.no-history {
+    text-align: center;
+    color: #aaa;
+    padding: 20px;
+}
